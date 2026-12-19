@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box breathing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&family=Short+Baby&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="selection:bg-[#EAF2EC] flex flex-col justify-between text-[#5C5552] p-4 md:p-12">
+
+    <!-- Header Section -->
+    <header class="max-w-xl mx-auto w-full text-center mt-8 relative z-10">
+        <div class="inline-block relative">
+            <h1 class="text-3xl md:text-4xl font-light tracking-wide text-[#7C716C] mb-1">
+                My breathing box
+            </h1>
+            <span class="absolute -top-3 -right-6 text-xl text-[#D0B2A0] float-soft">✨</span>
+            <span class="absolute -bottom-1 -left-6 text-lg text-[#A4B5A6] float-soft" style="animation-delay: 1.5s;">☕</span>
+        </div>
+        <p class="text-sm font-light text-[#9E9590] mt-2 text-xl">
+            Just a tiny moment to pause gently... 🌸
+        </p>
+    </header><br><br>
+
+    <!-- Clinical Study & Physiotherapy Session Log -->
+    <section class="max-w-4xl mx-auto w-full mt-10 justify-center relative z-10 bg-white/60 border border-stone-200/50 rounded-3xl p-6 shadow-sm transition-all text-left backdrop-blur-sm">
+        <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🩺</span>
+                <div>
+                    <h2 class="text-sm font-semibold tracking-wide text-[#7C716C] uppercase">Physiotherapy Study Panel</h2>
+                    <p class="text-[11px] text-stone-400">Daily session tracker for MPT research</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-stone-400">
+                <span id="sync-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-orange-400 animate-pulse"></span>
+                <span id="sync-status">Authenticating...</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+                <label for="participant-name" class="block text-xs font-medium text-[#7C716C] mb-1">Participant Name:</label>
+                <input type="text" id="participant-name" class="w-full px-3 py-1.5 text-xs rounded-xl border border-stone-200 focus:outline-none focus:ring-1 focus:ring-[#A4B5A6] bg-white/80" placeholder="e.g. Snehal Tejani">
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-[#7C716C] mb-1">Session state:</label>
+                <div id="session-status" class="w-full px-3 py-1.5 text-xs rounded-xl bg-stone-100 text-[#7C716C] italic font-light">
+                    Waiting to start a session...
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-4 mb-4">
+            <div>
+                <div class="flex justify-between text-xs font-medium text-[#7C716C] mb-1">
+                    <span>Pre-session tension:</span>
+                    <span id="pre-val" class="font-bold text-[#A4B5A6]">5 / 10</span>
+                </div>
+                <input type="range" id="pre-tension" min="1" max="10" value="5" class="w-full accent-[#A4B5A6] bg-stone-100 h-1.5 rounded-lg appearance-none cursor-pointer">
+            </div>
+        </div>
+
+        <!-- Diary Monologue -->
+        <div class="max-w-4xl mx-auto w-full my-auto py-8 flex flex-col items-center justify-center relative z-10 text-center">
+            <div id="monologue-text" class="text-base text-[#6E6460] leading-relaxed transition-all duration-500 transform translate-y-0">
+                "Four steps, completely at your own speed... Tap the circle above to begin."
+            </div>
+            <div id="monologue-subtext" class="text-xs text-[#A89E99] mt-3 handwritten text-lg transition-all duration-500">
+                You're doing wonderfully. ♡
+            </div>
+        </div>
+
+        <!-- Controller Button -->
+        <div class="flex flex-col gap-3 items-center">
+            <button id="btn-control" class="mt-4 px-6 py-2.5 rounded-full bg-[#F9587F] hover:bg-[#D9E4DC] active:scale-95 text-xs tracking-widest text-[#FFFFFF] font-semibold uppercase transition-all shadow-sm">
+                Start breathing
+            </button>
+        </div>
+
+        <!-- Main Infographic Container -->
+        <main class="max-w-4xl mx-auto w-full my-auto py-8 flex flex-col items-center justify-center relative z-10">
+            
+            <!-- Interactive Visualizer Wrapper -->
+            <div class="relative w-80 h-80 flex items-center justify-center mb-6">
+                <div id="glow-circle" class="absolute w-64 h-64 rounded-full bg-[#E5ECE7] opacity-20 blur-2xl transition-all duration-[4000ms] ease-in-out"></div>
+                
+                <!-- Dynamic 15-Minute Progress Border -->
+                <svg class="absolute inset-0 w-80 h-80 pointer-events-none z-10 overflow-visible" viewBox="0 0 320 320">
+                    <rect x="64" y="64" width="192" height="192" rx="32" ry="32" fill="none" stroke="#F1E3E0" stroke-width="8" opacity="0.4"/>
+                    <rect id="timer-progress-border" x="64" y="64" width="192" height="192" rx="32" ry="32" 
+                          fill="none" 
+                          stroke="#F9587F" 
+                          stroke-width="8" 
+                          stroke-linecap="round"
+                          stroke-dasharray="645" 
+                          stroke-dashoffset="645"
+                          class="transition-[stroke-dashoffset] duration-1000 linear"/>
+                </svg>
+
+                <!-- Breathing Visual Box -->
+                <div id="breathing-box" class="relative w-48 h-48 rounded-[2rem] border-2 border-[#CFC0B7] flex flex-col items-center justify-center bg-white/40 backdrop-blur-sm shadow-sm cursor-pointer transition-colors duration-[4000ms] ease-in-out z-20">
+                    <div id="heart-guide" class="text-3xl text-[#D9A19B]/80 transition-all duration-[4000ms] ease-in-out transform scale-100 float-soft">
+                        💖
+                    </div>
+                    <div id="counter" class="text-xs font-bold tracking-widest text-[#9E9590] mt-1 uppercase">
+                        Ready?
+                    </div>
+                    <div id="step-label" class="text-xs font-medium text-[#7C716C] mt-0.5">
+                        Tap to start
+                    </div>
+
+                    <!-- Remaining Time Display -->
+                    <div class="mt-2 text-center bg-white/80 px-2.5 py-1 rounded-full border border-stone-200/60 shadow-sm">
+                        <span id="remaining-timer" class="text-[11px] font-semibold text-[#F9587F] tracking-wider block">15:00 remaining</span>
+                    </div>
+
+                    <!-- Tiny steam decoration -->
+                    <div id="steam-container" class="absolute top-8 flex space-x-1 opacity-0 transition-opacity duration-500">
+                        <svg class="w-2 h-6 text-[#9E9590] steam-line" fill="none" viewBox="0 0 10 20" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5,20 C3,15 7,10 5,5 C4,2 6,0 5,-2" />
+                        </svg>
+                        <svg class="w-2 h-6 text-[#9E9590] steam-line" style="animation-delay: 0.8s" fill="none" viewBox="0 0 10 20" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5,20 C3,15 7,10 5,5 C4,2 6,0 5,-2" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Side Labels -->
+                <div id="label-inhale" class="absolute top-2 px-3 py-1 bg-white/60 backdrop-blur-sm rounded-full border border-stone-200/50 text-xs tracking-wider transition-all duration-300 font-medium z-30">
+                    1. inhale
+                </div>
+                <div id="label-hold-1" class="absolute -right-4 px-3 py-1 bg-white/60 backdrop-blur-sm rounded-full border border-stone-200/50 text-xs tracking-wider transition-all duration-300 font-medium z-30">
+                    2. hold
+                </div>
+                <div id="label-exhale" class="absolute bottom-2 px-3 py-1 bg-white/60 backdrop-blur-sm rounded-full border border-stone-200/50 text-xs tracking-wider transition-all duration-300 font-medium z-30">
+                    3. exhale
+                </div>
+                <div id="label-hold-2" class="absolute -left-4 px-3 py-1 bg-white/60 backdrop-blur-sm rounded-full border border-stone-200/50 text-xs tracking-wider transition-all duration-300 font-medium z-30">
+                    4. rest
+                </div>
+            </div>
+
+            <!-- Combined Audio Control Toggle -->
+            <div class="mb-6 p-3 px-6 bg-white/40 border border-stone-200/40 rounded-2xl flex items-center justify-center text-xs tracking-wide shadow-sm max-w-xs w-full mx-auto backdrop-blur-sm">
+                <span class="text-stone-400 font-light mr-3">Audio cues:</span>
+                <button id="toggle-audio-combined" class="flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all text-[#5C5552] border-stone-200 hover:bg-stone-100">
+                    <span id="audio-icon">🔇</span> <span id="audio-label" class="font-semibold text-stone-500">Muted</span>
+                </button>
+            </div>
+        </main>
+
+        <div class="space-y-4 mb-4">
+            <div id="post-session-container" class="opacity-50 transition-opacity duration-300">
+                <div class="flex justify-between text-xs font-medium text-[#7C716C] mb-1">
+                    <span>Post-session tension (assess afterward):</span>
+                    <span id="post-val" class="font-bold text-[#8C9C90]">5 / 10</span>
+                </div>
+                <input type="range" id="post-tension" min="1" max="10" value="5" disabled class="w-full accent-[#8C9C90] bg-stone-100 h-1.5 rounded-lg appearance-none cursor-not-allowed">
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <button id="btn-submit-log" disabled class="w-full py-2 rounded-xl bg-[#22BB33] text-[#ffffff] text-xs font-semibold tracking-wider uppercase transition-all shadow-sm opacity-50 cursor-not-allowed hover:bg-[#D9E4DC]">
+                SUBMIT
+            </button>
+            <p id="submission-msg" class="text-center text-[11px] font-medium text-[#8C9C90] hidden"></p>
+        </div>
+
+        <div id="ai-feedback-container" class="mt-4 p-4 bg-[#F9F6F0]/80 backdrop-blur-sm rounded-2xl border border-stone-200/50 hidden transition-opacity duration-500 opacity-0">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="text-lg">✨</span>
+                <h3 class="text-xs font-semibold tracking-wide text-[#7C716C] uppercase">Dr. Snehal's AI Assistant</h3>
+            </div>
+            <p id="ai-feedback-text" class="text-xs text-[#6E6460] leading-relaxed italic"></p>
+        </div>
+
+        <div class="mt-6 border-t border-stone-100 pt-4">
+            <h3 class="text-xs font-semibold text-[#7C716C] mb-2 uppercase tracking-wider">Your clinical logs on this device</h3>
+            <div class="overflow-x-auto max-h-36 overflow-y-auto rounded-xl border border-stone-100 bg-white/50 backdrop-blur-sm">
+                <table class="min-w-full text-[11px] text-left text-stone-500">
+                    <thead class="bg-stone-50/80 text-[10px] uppercase text-stone-400">
+                        <tr>
+                            <th class="p-2">Date</th>
+                            <th class="p-2">Name</th>
+                            <th class="p-2">Duration</th>
+                            <th class="p-2">Pre / Post</th>
+                            <th class="p-2 text-right">Database Sync</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-tbody">
+                        <tr>
+                            <td colspan="5" class="p-3 text-center text-stone-400 italic">No physiotherapy breathing sessions logged yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-2xl mx-auto w-full text-center border-t border-[#EDE7DF] pt-8 pb-4 mt-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-left max-w-lg mx-auto mb-6">
+            <div class="text-center">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#A89E99] mb-1">Step 01</span>
+                <span class="text-xs text-[#807570]">Breathe in cool, calm air</span>
+            </div>
+            <div class="text-center col-span-1">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#A89E99] mb-1">Step 02</span>
+                <span class="text-xs text-[#807570]">Let the silence settle in</span>
+            </div>
+            <div class="text-center col-span-1">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#A89E99] mb-1">Step 03</span>
+                <span class="text-xs text-[#807570]">Sigh out all of the noise</span>
+            </div>
+            <div class="text-center col-span-1">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#A89E99] mb-1">Step 04</span>
+                <span class="text-xs text-[#807570]">Rest in the empty space</span>
+            </div>
+        </div><br>
+        <p class="text-[11px] text-[#C4B6B0] tracking-wide font-bold">
+            Dr. Snehal Tejani (PT) <br> Shri K.K.Sheth Physiotherapy College
+        </p><br>
+        <p class="text-[11px] text-[#C4B6B0] tracking-wide font-light">
+            Made with love • Take all the time you need
+        </p>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

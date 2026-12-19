@@ -1,0 +1,100 @@
+/* CSS Custom Properties & Dynamic Background */
+@property --a {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --p {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@property --c1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --c2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+
+html, body {
+  min-height: 100vh;
+}
+
+html {
+  --s: 80px;
+  --_g: #0000, var(--c1) 2deg calc(var(--a) - 2deg), #0000 var(--a);
+  background: 
+    conic-gradient(from calc(-45deg  - var(--a)/2) at top    var(--p) left  var(--p), var(--_g)),
+    conic-gradient(from calc(-45deg  - var(--a)/2) at top    var(--p) left  var(--p), var(--_g)),
+    conic-gradient(from calc( 45deg  - var(--a)/2) at top    var(--p) right var(--p), var(--_g)),
+    conic-gradient(from calc( 45deg  - var(--a)/2) at top    var(--p) right var(--p), var(--_g)),
+    conic-gradient(from calc(-135deg - var(--a)/2) at bottom var(--p) left  var(--p), var(--_g)),
+    conic-gradient(from calc(-135deg - var(--a)/2) at bottom var(--p) left  var(--p), var(--_g)),
+    conic-gradient(from calc( 135deg - var(--a)/2) at bottom var(--p) right var(--p), var(--_g)),
+    conic-gradient(from calc( 135deg - var(--a)/2) at bottom var(--p) right var(--p), var(--_g))
+    var(--c2);
+  background-size: calc(2*var(--s)) calc(2*var(--s));
+  animation: m 8s infinite alternate linear;
+}
+
+@keyframes m {
+  0%, 15% {
+    --a: 135deg;
+    --p: 20%;
+    --c1: #D1FAE5;
+    --c2: #FAF6F0;
+    background-position: 0 0, var(--s) var(--s);
+  }
+  45%, 50% {
+    --a: 90deg;
+    --p: 25%;
+    --c1: #D1FAE5;
+    --c2: #FAF6F0;
+    background-position: 0 0, var(--s) var(--s);
+  }
+  50.01%, 55% {
+    --a: 90deg;
+    --p: 25%;
+    --c2: #D1FAE5;
+    --c1: #FAF6F0;
+    background-position: var(--s) 0, 0 var(--s);
+  }
+  85%, 100% {
+    --a: 135deg;
+    --p: 20%;
+    --c2: #D1FAE5;
+    --c1: #FAF6F0;
+    background-position: var(--s) 0, 0 var(--s);
+  }
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+}
+
+.handwritten {
+    font-family: 'Caveat', cursive;
+}
+
+@keyframes gentle-float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+.float-soft {
+    animation: gentle-float 4s ease-in-out infinite;
+}
+
+@keyframes steam-rise {
+    0% { transform: translateY(5px) scale(0.9); opacity: 0; }
+    50% { opacity: 0.5; }
+    100% { transform: translateY(-15px) scale(1.1); opacity: 0; }
+}
+
+.steam-line {
+    animation: steam-rise 3s ease-in-out infinite;
+}
